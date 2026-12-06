@@ -187,6 +187,15 @@ mathematics and the Lean proof were produced by AI on 2026-12-05.
 - Claude Opus 5.5 in Claude Code ported the proof to Lean 4.36 and the module system, wrote the
   Challenge/Solution wrapper and the metadata, and ran the literature search.
 
+This repository is a port, not a new result. The results were first presented the same day in the authors' Lean 4.33
+repository, [lean-math-results/erdos-148-316](https://github.com/abc1203/lean-math-results/tree/437347714c651f4576c960c26033d817795a2cd6/erdos-148-316)
+(commit 4373477). This version adds three things:
+- the port to Lean 4.36 and the module system;
+- the Comparator statements, which give the four-term bound in rational-equation form and the explicit constant
+  as a theorem of its own;
+- the eventual-finiteness theorem.
+None of these changes the mathematics.
+
 No human expert has reviewed the mathematics.
 
 ## Licence

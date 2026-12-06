@@ -16,7 +16,9 @@ project:
     ≪_ε n^ε (n^{4/3} / (m^{2/3} u*^{1/3}) + 1), where u* = m − (n mod m). For m ≪ n^{1/3}
     this is below every published four-term bound. The project also proves that the solution
     sets counted by f(k) are finite for all large k. The proof was found and formalized by an
-    AI system, and no specialist has refereed it.
+    AI system, and no specialist has refereed it. It was first presented, the same day, in the
+    authors' Lean 4.33 repository lean-math-results (erdos-148-316). This is a port of it to Lean 4.36
+    with Comparator statements.
   authors:
     - "abc1203"
   license: "Apache-2.0"
@@ -28,15 +30,29 @@ classification:
   msc2020: ["11D68", "11D72"]
 
 sources:
-  - title: "Upper bound c < (3/16) log c_0 for log f(k), via a new four-term bound for m/n = 1/x_1 + 1/x_2 + 1/x_3 + 1/x_4 (first presented in this formalization)"
-    type: original-proof
-    relationship: other
+  - title: "Erdős #148: upper bound below 3/16 (Lean 4.33 development and write-up, erdos-148-316)"
+    authors:
+      - "abc1203"
+    id: "https://github.com/abc1203/lean-math-results/tree/437347714c651f4576c960c26033d817795a2cd6/erdos-148-316"
+    type: other
+    location: "https://github.com/abc1203/lean-math-results/blob/437347714c651f4576c960c26033d817795a2cd6/erdos-148-316/WRITEUP.md"
+    relationship: adapts
     note: >-
-      The result is first presented here. A literature search on 2026-12-05 found no prior
-      constant below 1/5 and no four-term bound of this form. Sources searched: papers citing
-      both Elsholtz–Planitzer papers (via OpenAlex), arXiv listings and keyword searches,
-      erdosproblems.com/148, and the surveys below. MathSciNet, zbMATH and Google Scholar
-      were not searched.
+      Same authors, earlier the same day (2026-12-05). This was the first presentation of both
+      mathematical results: the bound log f(k) ≤ c 2^k with c = 23.3 log 43 / 2048 < (3/16) log c_0,
+      and the four-term bound f_4(m/n) ≪_ε n^ε (n^{4/3}/(m^{2/3} u*^{1/3}) + 1). There the main bound
+      was the audited statement `Target` (Lean 4.33, Mathlib v4.33.1), and the four-term bound was an
+      internal step (`E148.R4RealS2`, over finite subsets of a solution set `Quad`). The present
+      submission ports that development to Lean 4.36 and the module system, and adapts the statements
+      for Comparator. The four-term bound is restated with the rational equation and Set.ncard, with
+      a short proof that this set lies in `Quad`. The explicit-constant bound is split out of the old
+      final step. Finiteness of the solution sets for large k (finite_solutions_eventually) is newly
+      stated and proved here. It follows from the same counting bounds and is not a mathematical
+      strengthening. No new mathematics beyond that. A literature search on 2026-12-05 found no prior
+      constant below 1/5 and no four-term bound of this form. Sources searched: papers citing both
+      Elsholtz–Planitzer papers (via OpenAlex), arXiv, erdosproblems.com/148, and recent surveys.
+      MathSciNet, zbMATH and Google Scholar were not searched.
+    author_endorsement: participated
   - title: "Sums of four and more unit fractions and approximate parametrizations"
     authors:
       - "Christian Elsholtz"
@@ -100,13 +116,13 @@ related_formalizations:
       Formal Conjectures states Erdős Problem 148 for the distinct-denominator count F(k). The
       counting function f here follows its style (Set.ncard of a set of finite collections),
       with multisets in place of finsets, since repeated denominators are allowed.
-  - id: "https://github.com/abc1203/lean-math-results"
-    relationship: supersedes
+  - id: "https://github.com/abc1203/lean-math-results/tree/437347714c651f4576c960c26033d817795a2cd6"
+    relationship: adapts
     note: >-
-      The same authors' earlier Lean 4.33 developments. erdos-148-upper proves a constant
-      below 1/5 for distinct denominators, and erdos-148-multi proves it for multisets.
-      erdos-148-316 is this proof before its port to Lean 4.36 and the module system.
-      This project reuses their lemmas and strengthens their result.
+      The same authors' earlier Lean 4.33 developments. erdos-148-316 is the source of this
+      project (see sources), and this project ports and restates it. erdos-148-upper proves a
+      constant below 1/5 for distinct denominators, and erdos-148-multi proves it for multisets.
+      Both are weaker results whose lemmas the 3/16 proof reuses.
 
 status:
   scope: >-
