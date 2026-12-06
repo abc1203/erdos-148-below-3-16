@@ -13,8 +13,9 @@ project:
     23.3 log 43 / 2048 ≈ 0.1826 log c_0, and the same argument gives 1/6 asymptotically
     (by hand, not formalized). The new ingredient is also proved: for every ε > 0, the number
     of solutions of m/n = 1/x_1 + 1/x_2 + 1/x_3 + 1/x_4 with x_1 ≤ x_2 ≤ x_3 ≤ x_4 is
-    ≪_ε n^ε (n^{4/3} / (m^{2/3} u*^{1/3}) + 1), where u* = m − (n mod m). For m ≪ n^{1/3}
-    this is below every published four-term bound. The project also proves that the solution
+    ≪_ε n^ε (n^{4/3} / (m^{2/3} u*^{1/3}) + 1), where u* = m − (n mod m). For m ≤ n^{1/3 − δ}
+    (fixed δ > 0) this is smaller than every published four-term bound by a power of n. At m = 1 it
+    gives n^{4/3+ε} in place of n^{3/2+ε}. The project also proves that the solution
     sets counted by f(k) are finite for all large k. The proof was found and formalized by an
     AI system, and no specialist has refereed it. It was first presented, the same day, in the
     authors' Lean 4.33 repository lean-math-results (erdos-148-316). This is a port of it to Lean 4.36

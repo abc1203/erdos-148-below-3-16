@@ -64,10 +64,16 @@ The published bounds (Elsholtz–Planitzer 2021, Corollaries 1–2) are the mini
 n^{8/5}/m, n^{4/3}/m^{2/3} + n^{28/17}/m^{8/5} (Elsholtz–Planitzer 2020), and
 (n/m)^{5/3} + n^{4/3}/m^{2/3} (Browning–Elsholtz 2011), all times n^ε. Since u* ≥ 1, (★) is at most
 n^{4/3}/m^{2/3} + 1, which is Browning–Elsholtz's second term without the (n/m)^{5/3} term.
-- For m ≪ n^{1/3}, (★) is strictly better than every published bound. At m = 1 it gives n^{4/3+ε} in place
-  of n^{3/2+ε}.
-- For n^{1/3} ≪ m ≪ n^{4/5}, it matches the published n^{4/3}/m^{2/3} and gains the factor u*^{−1/3}.
-- For m ≫ n^{4/5}, n^{8/5}/m is better unless u* is close to m.
+Below, m = n^θ, and powers of n^ε are ignored. Solutions exist only for m ≤ 4n, and there the main term of (★)
+is at least n^{4/3}/m ≥ n^{1/3}/4. So the "+1" matters only for bounded n.
+- For θ < 1/3, (★) is smaller than every published bound by a positive power of n. At m = 1 it gives n^{4/3}
+  in place of n^{3/2}.
+- At θ = 1/3 with u* bounded, (★) and both terms of Browning–Elsholtz's bound all have order n^{10/9}. There
+  is no gain over that bound.
+- For 1/3 ≤ θ ≤ 4/5, the best published bound is n^{4/3}/m^{2/3}. (★) is at most that, and smaller by the
+  factor u*^{1/3}.
+- For θ ≥ 4/5, the best published bound is n^{8/5}/m. (★) is smaller exactly when u* > m/n^{4/5}, and larger
+  when u* < m/n^{4/5}. For example, with u* = 1 it is larger for all θ > 4/5.
 
 The factor u* is what lets the bound be summed in the lift to five terms (§3).
 
